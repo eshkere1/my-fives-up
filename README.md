@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+﻿## ToDo List
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Учебное приложение для управления списком задач на React, созданное с помощью Create React App. Можно добавлять задачи, отмечать их выполненными и удалять. Список и отметки выполнения сохраняются в localStorage браузера по ключу `ITEMS` и восстанавливаются после перезагрузки страницы.
 
-## Available Scripts
+## Как проверить
 
-In the project directory, you can run:
+Для запуска нужны Node.js и npm. Выполните команды в папке проекта:
 
-### `npm start`
+```sh
+npm install
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Откройте [http://localhost:3000](http://localhost:3000) в браузере.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+1. Введите название задачи в поле **New Item** и нажмите **Add** или Enter. Задача появится в списке, поле очистится, страница не перезагрузится.
+2. Попробуйте отправить пустое поле или только пробелы: новая задача не добавится.
+3. Нажмите на чекбокс задачи. Задача станет выполненной, её текст будет зачёркнут. Повторное нажатие снимет отметку.
+4. Добавьте несколько задач и нажмите **Delete** у одной из них. Удалится только выбранная задача.
+5. Перезагрузите страницу. Оставшиеся задачи и отметки выполнения должны сохраниться. После удаления всех задач список останется пустым и после перезагрузки.
 
-### `npm test`
+Данные хранятся локально в текущем браузере для адреса приложения. Между браузерами и устройствами список не синхронизируется.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Запуск автоматических тестов без режима наблюдения:
 
-### `npm run build`
+```sh
+npm test -- --watchAll=false
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Создание сборки для публикации:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```sh
+npm run build
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Готовые файлы появятся в папке `build`.
 
-### `npm run eject`
+## Как редактировать
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- `src/App.js` — состояние поля `newItem` и массива `todos`. Функция `handleSubmit` отменяет стандартную отправку формы, добавляет задачу и очищает поле; `toggleTodo` меняет отметку выполнения; `deleteTodo` удаляет задачу. Начальное состояние читается из localStorage, а `useEffect` сохраняет изменения.
+- `src/components/NewToDoForm.jsx` — форма с полем ввода и кнопкой **Add**. Получает значение поля и обработчики через props.
+- `src/components/ToDoList.jsx` — вывод списка задач через `map` и передача обработчиков каждому элементу.
+- `src/components/ToDoItem.jsx` — название задачи, чекбокс и кнопка **Delete**. Через обработчики сообщает об изменениях компоненту `App`.
+- `src/index.css` — цвета, размеры, расположение элементов, стили формы, кнопок и выполненных задач. Для изменения оформления редактируйте классы `.todo-app`, `.new-item-form`, `.header`, `.list`, `.completed`, `.btn` и `.btn-danger`.
+- `src/index.js` — подключение React и отрисовка `App` внутри элемента `root`.
+- `public/index.html` — HTML-шаблон страницы с элементом `root`.
+- `src/App.test.js` — тесты формы, добавления, очистки поля, отметки выполнения, удаления и сохранения задач.
+- `package.json` — зависимости проекта и команды запуска, тестирования и сборки.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Каждая задача содержит поля `id`, `title` и `completed`. Идентификатор создаётся через `crypto.randomUUID()`. При изменении структуры задачи обновляйте обработчики в `App.js`, компоненты отображения и тесты.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Цель проекта
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Проект создан в образовательных целях для изучения компонентов React, передачи данных через props, управления состоянием с `useState`, обработки событий и сохранения данных через `useEffect` и localStorage.

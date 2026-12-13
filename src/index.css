@@ -1,13 +1,133 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+* {
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #303030;
+  color: #d8e4e8;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.todo-app {
+  width: min(100% - 32px, 250px);
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.new-item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-row label {
+  font-size: 14px;
+}
+
+.form-row input {
+  width: 100%;
+  height: 28px;
+  border: 1px solid #087fae;
+  border-radius: 4px;
+  outline: none;
+  background: #087eae;
+  color: #e6f4f8;
+  padding: 4px 8px;
+}
+
+.form-row input:focus {
+  border-color: #42b7e7;
+  box-shadow: 0 0 0 2px rgb(66 183 231 / 18%);
+}
+
+.btn {
+  min-height: 28px;
+  border: 1px solid #087fae;
+  border-radius: 4px;
+  background: transparent;
+  color: #159bd0;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.btn:hover {
+  background: #087eae;
+  color: #fff;
+}
+
+.header {
+  margin: 24px 0 10px;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 24px;
+  font-size: 14px;
+}
+
+.list li label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.list input[type='checkbox'] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #079dd8;
+  cursor: pointer;
+}
+
+.list .completed {
+  color: #8e9ca1;
+  text-decoration: line-through;
+}
+
+.btn-danger {
+  min-height: 23px;
+  padding: 1px 6px;
+  border-color: #8b2530;
+  color: #db4454;
+  font-size: 12px;
+}
+
+.btn-danger:hover {
+  border-color: #b73341;
+  background: #a42c3a;
+}
+
+@media (max-width: 480px) {
+  .todo-app {
+    padding-top: 20px;
+  }
 }
